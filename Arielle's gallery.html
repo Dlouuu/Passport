@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arielle’s Passport</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#dde8d5;--ink:#1f3524;--gold:#a9812f;--door:#2f5d3a;--card:#f8fbf3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wall:#122017;--ink:#e4efdd;--gold:#d4ad5c;--door:#3f7a4d;--card:#1d3325;color-scheme:dark}}
+:root[data-theme="dark"]{--wall:#122017;--ink:#e4efdd;--gold:#d4ad5c;--door:#3f7a4d;--card:#1d3325;color-scheme:dark}
+body{margin:0;background:var(--wall);color:var(--ink);font:18px/1.6 "IM Fell English",Georgia,serif;text-align:center}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;line-height:1.2}
+main{max-width:520px;margin:auto;padding:24px}
+section{margin:0 0 110px}
+.doorway{width:min(260px,70vw);margin:20px auto;perspective:900px}
+.door{width:100%;height:100%;border:0;transform-origin:left;transition:transform 1.6s;cursor:pointer}
+.open .door{transform:rotateY(-105deg)}
+#enter{min-height:90vh}
+.btn,button.add{display:inline-block;background:var(--door);color:#fff;border:0;border-radius:40px;padding:12px 26px;font:inherit;text-decoration:none;cursor:pointer}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:10px;border:2px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink)}
+ul{list-style:none;padding:0;text-align:left}
+li{background:var(--card);padding:10px 14px;margin:8px 0;border-radius:8px}
+.done span{text-decoration:line-through;opacity:.6}
+[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.door{transition:none}}
+.book{aspect-ratio:240/340;background:#0d2416;box-shadow:0 14px 28px #0006;border-radius:14px}
+.book .door{display:block;padding:0;background:#14321f;border-radius:14px}
+.book .door svg{display:block;width:100%;height:100%}
+.page{background:var(--card);border-radius:6px 18px 18px 6px;padding:20px;margin-bottom:24px;animation:turn .6s}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(25deg)}}
+.page li{border:1px solid var(--gold)}
+.letter{white-space:pre-line;text-align:left}
+@media (prefers-reduced-motion:reduce){.page{animation:none}}
+body{background:radial-gradient(circle at 50% 0,#ffe9a833,transparent 60%),var(--wall)}
+.page{--ink:#3b2a14;--card:#fbf0d0;color:var(--ink);background:radial-gradient(#fdf6df 55%,#ebd49c);border:3px double #a9812f;border-left:12px solid #1f4a30;box-shadow:inset 0 0 40px #a9812f55,0 0 30px #f5c85a66}
+.page h2::before,.page h2::after{content:" ✦ ";color:#a9812f}
+.letter::first-letter{font:700 3.4em/1 "Cinzel Decorative",serif;float:left;margin-right:8px;color:#2f5d3a}
+.wish{margin:6px}
+.board{background:#111c16;color:#ffd35a;font-family:monospace;border:4px solid var(--gold);border-radius:10px;padding:18px;text-transform:uppercase}
+.stamp{display:inline-block;margin:16px;padding:14px 18px;border:5px double #b0332a;color:#b0332a;border-radius:14px;font-weight:700;text-transform:uppercase;transform:rotate(-9deg);animation:stamp .5s}
+@keyframes stamp{from{transform:scale(3) rotate(-9deg);opacity:0}}
+.flight{position:fixed;inset:0;z-index:8;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;padding:24px;background:linear-gradient(#10263f,#3f6f8f);color:#fff}
+.flight h2{width:100%;animation:flash .8s}
+@keyframes flash{from{opacity:0}}
+#f{margin:0 0 8px}
+#gallery>.btn{margin-top:16px}
+#plea{font-size:22px}
+</style>
+</head>
+<body>
+<main>
+<section id="ask">
+<div class="board">✈ DEPARTURES<br><big>Welcome to Year 2027</big><br>Passenger: Arielle<br>Status: now boarding</div>
+<h1>Arielle, do you want to spend the next year with me?</h1>
+<p id="plea" role="status"></p>
+<button class="btn" id="yes">YES</button> <button class="btn" id="no">No</button>
+</section>
+<section id="enter" hidden>
+<div class="doorway book" id="d1"><button class="door" id="go" aria-label="Open Arielle's passport">
+<svg viewBox="0 0 240 340">
+<rect width="14" height="340" fill="#0d2416"/>
+<g fill="#d9b45b" text-anchor="middle" font-family="Georgia,serif">
+<text x="127" y="52" font-size="15" letter-spacing="4">YEAR 2027</text>
+<text x="127" y="247" font-size="28" letter-spacing="5">PASSPORT</text>
+<text x="127" y="278" font-size="16" letter-spacing="5">ARIELLE</text>
+</g>
+<g fill="none" stroke="#d9b45b" stroke-width="2">
+<circle cx="127" cy="140" r="50"/><ellipse cx="127" cy="140" rx="22" ry="50"/>
+<path d="M77 140H177M84 115H170M84 165H170M127 90V190"/>
+<rect x="109" y="298" width="36" height="22" rx="3"/><path d="M109 309H118M136 309H145"/><circle cx="127" cy="309" r="6"/>
+</g>
+</svg>
+</button></div>
+</section>
+<div id="gallery" hidden>
+<section class="page">
+<h2>My letter for you</h2>
+<p class="letter">To my pretty Arielle, 💗
+
+As another year begins, I can't help but feel grateful that you're the person I get to welcome it with. Looking back, these past two months have felt like finally reaching a destination after ten long months of sailing through the dark. And somehow, you came into my life and made all those difficult journeys feel a little more worthwhile. It's almost as if you were the little piece of happiness waiting for me at the end of everything I've been through.
+
+Thank you for making me feel safe in ways I didn't know I needed. You feel like a soft landing after a long fall, a place where I can finally rest without worrying about what's waiting for me next. It's only been two months, but somehow, being with you already feels like coming home. You make me want to stay even when things get difficult, to understand instead of run away, and to work through whatever life decides to put in front of us. You're like an anchor to my ship, reminding me that even when the waters get rough, I don't have to drift away.
+
+Thank you for finding your way into my life and bringing so much light into my once dim little world. I hope you know how much your presence means to me and how grateful I am that our paths crossed. I hope this year brings you everything your heart has been wishing for, because if there's anyone I'd love to see happy, it's you.
+
+As we leave 2026 behind, I hope we do so with grateful and happy hearts. And as we welcome 2027, I hope we do it with endless curiosity, open hearts, and excitement for all the adventures waiting for us. May we continue discovering new things about each other, learning how to love each other better, and creating memories we'll look back on with the biggest smiles.
+
+Here's to more dates, spontaneous adventures, silly moments, deep conversations, little surprises, and all the ordinary days that become special simply because I get to spend them with you.
+
+Happy New Year, my pretty Arielle. I hope life continues to be gentle with you, and whenever it isn't, I hope you remember that you have someone who's more than willing to hold your hand through it all.
+
+I don't know every destination waiting for us, nor do I know how rough the waters might get, but I know that you're someone I'd love to keep sailing with.
+
+Here's to more of us. 🥂💗
+
+Yours,
+Darren</p>
+</section>
+<section class="page" hidden>
+<h2>My wishes for you</h2>
+<p>Open all twelve for a surprise.</p>
+<div id="wishes">
+<p>I wish you a beautiful new beginning, full of hope and good things.</p>
+<p>I wish you endless happiness and more reasons to smile.</p>
+<p>I wish good health, protection, and blessings for your family.</p>
+<p>I wish you genuine friendships that bring you comfort and joy.</p>
+<p>I wish you academic success and for all your hard work to pay off.</p>
+<p>I wish you peace of mind and days free from unnecessary worries.</p>
+<p>I wish you continuous growth and more confidence in yourself.</p>
+<p>I wish for more opportunities and for your dreams to slowly come true.</p>
+<p>I wish you to see yourself as beautifully as the people who love you do.</p>
+<p>I wish for our relationship to grow stronger and for us to create more beautiful memories together.</p>
+<p>I wish you strength and courage to overcome whatever challenges come your way.</p>
+<p>I wish for you to end the year with a happy heart, fulfilled dreams, and countless beautiful memories.</p>
+<p id="bonus" hidden><strong>✨ Bonus wish:</strong> I wish to spend many more years loving you, growing with you, and making life a little more beautiful together.</p>
+</div>
+</section>
+<section class="page" hidden>
+<h2>Our bucket list</h2>
+<p>Things we’ll do together.</p>
+<ul id="list"></ul>
+</section>
+<form id="f" hidden><input type="text" id="t" maxlength="120" aria-label="New wish"><button class="add">Add</button></form>
+<p id="status" role="status" hidden></p>
+<button class="btn" id="back">Back</button> <button class="btn" id="skip" hidden>Skip for now</button> <button class="btn" id="next">Turn the page</button>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("go").onclick=()=>{$("d1").classList.add("open");setTimeout(()=>{$("enter").hidden=true;$("gallery").hidden=false;show(0)},1400)};
+const pages=document.querySelectorAll(".page");let at=0;
+function show(i){at=i;pages.forEach((p,j)=>p.hidden=j!==i);$("f").hidden=$("status").hidden=i!==pages.length-1;$("back").hidden=!i;$("next").textContent=i===pages.length-1?"Okay, I’m done":"Turn the page";$("skip").hidden=i!==pages.length-1;scrollTo(0,0)}
+$("back").onclick=()=>show(at-1);$("next").onclick=()=>{if(at===pages.length-1)return fly();if(at===0&&!document.querySelector(".stamp")){const d=document.createElement("div");d.className="stamp";d.textContent="✈ Welcome to Year 2027";pages[0].append(d);d.scrollIntoView({block:"center"});$("next").disabled=true;setTimeout(()=>{$("next").disabled=false;show(1)},2000);return}show(at+1)};
+$("skip").onclick=()=>fly();
+function fly(){const o=document.createElement("div");o.className="flight";document.body.append(o);document.body.style.overflow="hidden";
+const say=t=>{o.innerHTML="";const h=document.createElement("h2");h.textContent=t;o.append(h)};
+const land=t=>{say(t);setTimeout(()=>{say("Welcome to Chiang Mai International Airport 🏮 Yi Peng Lantern Festival");setTimeout(()=>{o.remove();night()},4000)},5000)};
+say("✈ Welcome aboard! Our destination is…");
+setTimeout(()=>{say("Do you have a guess?");[["Yes","Ooh! Let’s see if you’re right."],["No","That’s great! But I hope you will enjoy it."]].forEach(([label,reply])=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=()=>land(reply);o.append(b)})},3500)}
+const PLEAS=["Aaaw, you don't want to be with me? 🥺","Are you sure? Think about it again, please.","But I already saved you a whole year 😢","Okay… I think your finger slipped. Only YES is left ❤️"];
+let n=0;
+$("no").onclick=()=>{$("plea").textContent=PLEAS[n++];$("yes").style.fontSize=18+n*14+"px";if(n===PLEAS.length)$("no").remove()};
+$("yes").onclick=()=>{$("plea").textContent="AAAAAA, I KNEW YOU'D SAY YES!!!";$("yes").hidden=true;if($("no"))$("no").hidden=true;setTimeout(()=>{$("ask").hidden=true;$("enter").hidden=false;scrollTo(0,0)},2500)};
+const wishes=[...document.querySelectorAll("#wishes p:not(#bonus)")];let left=wishes.length;
+wishes.forEach((p,i)=>{const b=document.createElement("button");b.className="btn wish";b.textContent="✨ Wish "+(i+1);p.hidden=true;p.before(b);b.onclick=()=>{p.hidden=false;b.remove();if(!--left){$("bonus").hidden=false;$("bonus").scrollIntoView({behavior:"smooth",block:"center"})}}});
+let col=null,items=[];
+function draw(){$("list").replaceChildren(...items.map(it=>{const li=document.createElement("li"),l=document.createElement("label"),c=document.createElement("input"),s=document.createElement("span");c.type="checkbox";c.checked=!!it.done;s.textContent=" "+it.text;li.className=it.done?"done":"";c.onchange=async()=>{it.done=c.checked;draw();if(col)try{await col.doc(it.id).update({done:it.done})}catch(e){fail()}};l.append(c,s);li.append(l);return li}))}
+function fail(){$("status").textContent="That didn’t save. Please check the internet."}
+$("f").onsubmit=async e=>{e.preventDefault();const text=$("t").value.trim();if(!text||!col)return;$("t").value="";try{await col.doc("w"+Date.now()).set({text,done:false})}catch(err){$("t").value=text;fail()}};
+(async()=>{
+const firebaseConfig={
+apiKey:"AIzaSyDBDlCDjaCiQ-cQ1MyJd840-rxkenRq0Os",
+authDomain:"arielle-a5b51.firebaseapp.com",
+projectId:"arielle-a5b51",
+storageBucket:"arielle-a5b51.firebasestorage.app",
+messagingSenderId:"204905305533",
+appId:"1:204905305533:web:ac8e749867b55af94e2ed4"
+};
+const base="https://www.gstatic.com/firebasejs/10.12.2/";
+$("status").textContent="Connecting…";
+try{
+const {initializeApp}=await import(base+"firebase-app.js");
+const fs=await import(base+"firebase-firestore.js");
+const ref=fs.collection(fs.getFirestore(initializeApp(firebaseConfig)),"bucket");
+col={doc:id=>({set:d=>fs.setDoc(fs.doc(ref,id),d),update:d=>fs.updateDoc(fs.doc(ref,id),d)})};
+fs.onSnapshot(ref,s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));draw();$("status").textContent="Shared between us 💗"},fail);
+}catch(e){$("status").textContent="Couldn’t connect. Check your internet."}
+})();
+</script>
+<script>
+function night(){
+const box=document.createElement("div");
+box.style.cssText="position:fixed;inset:0;z-index:9;background:#0b1033;color:#fff4d6";
+box.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%" aria-label="Fireworks, moon, stars and lanterns over a chamomile field"></canvas><h2 style="position:relative;margin:calc(env(safe-area-inset-top,0px) + 28px) 20px;text-shadow:0 2px 8px #000">Same time next year?</h2>';
+box.insertAdjacentHTML('beforeend','<svg viewBox="0 -40 240 190" role="img" aria-label="Two princesses seen from behind sitting in the grass, one in a coat with her arm around one in a green gown holding a lantern" style="position:absolute;left:50%;transform:translateX(-50%);bottom:15%;overflow:visible;width:min(230px,60vw)"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><ellipse cx="122" cy="133" rx="100" ry="13" fill="#0d2016" opacity=".6"/><g><animateTransform attributeName="transform" type="translate" values="0 0;-8 -60;14 -320" begin="5s" dur="12s" fill="freeze"/><circle cx="100" cy="-2" r="34" fill="url(#glow)"/><path d="M84-16Q100-26 116-16L110 14H90Z" fill="#ffb347"/><circle cx="100" cy="13" r="4" fill="#fff3c0"/></g><path d="M88 74Q68 52 90 16M112 74Q132 52 110 16" fill="none" stroke="#f1c7a5" stroke-width="5" stroke-linecap="round"><animate attributeName="d" to="M88 74Q70 90 76 108M112 74Q130 90 124 108" begin="6s" dur="1.5s" fill="freeze"/></path><path d="M87 68Q100 62 113 68L117 100Q146 112 152 132Q100 146 46 132Q56 108 83 100Z" fill="#2f8556"/><path d="M70 112Q100 124 134 112L146 130Q100 142 54 130Z" fill="#48a874"/><path d="M60 126Q100 138 140 126L150 133Q100 146 48 133Z" fill="#7fcc9c"/><g transform="translate(-16 0)"><path d="M134 68Q150 60 167 68L173 122Q188 126 186 134Q150 142 128 132Z" fill="#274b7a"/><path d="M150 100V132" stroke="#1b3557" stroke-width="2"/><circle cx="100" cy="47" r="15" fill="#4a2c22"/><path d="M86 45Q82 80 80 102Q90 98 94 106Q102 98 108 105Q112 98 120 101Q117 76 114 45Z" fill="#4a2c22"/><path d="M89 35L86 21L94 27L100 17L106 27L114 21L111 35Z" fill="#f6d77a"/><path d="M150 31Q169 31 170 50L176 63L167 60L172 77L162 70L160 82L153 70L146 80L143 69L134 76L136 61L128 63L133 50Q133 32 150 31Z" fill="#241a1a"/></g><path d="M126 76Q108 92 89 82" fill="none" stroke="#1f3f69" stroke-width="10" stroke-linecap="round"/><circle cx="88" cy="81" r="5" fill="#e8b794"/><path d="M24 114L38 139L44 112Z" fill="#d9b88f"/><g transform="translate(24 113)"><g fill="#fff"><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(0)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(60)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(120)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(180)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(240)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(300)"/></g><circle r="2.5" fill="#f2b90c"/></g><g transform="translate(33 106)"><g fill="#fff"><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(0)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(60)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(120)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(180)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(240)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(300)"/></g><circle r="2.5" fill="#f2b90c"/></g><g transform="translate(43 110)"><g fill="#fff"><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(0)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(60)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(120)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(180)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(240)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(300)"/></g><circle r="2.5" fill="#f2b90c"/></g><g transform="translate(35 117)"><g fill="#fff"><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(0)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(60)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(120)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(180)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(240)"/><ellipse cy="-4" rx="1.8" ry="3.5" transform="rotate(300)"/></g><circle r="2.5" fill="#f2b90c"/></g><g><animateTransform attributeName="transform" type="translate" values="15 138;210 138;15 138" dur="8s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1" keyTimes="0;0.5" calcMode="discrete" dur="8s" repeatCount="indefinite"/><g fill="#fff"><ellipse rx="13" ry="7"/><circle cx="13" cy="-7" r="6.5"/><ellipse cx="10" cy="-9" rx="2.5" ry="5" fill="#e6e2da"/><path d="M-12-2Q-20-6-18-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-8 4L-12 12M-3 5L0 12M6 5L3 12M10 3L15 11" stroke="#fff" stroke-width="3" stroke-linecap="round"><animate attributeName="d" values="M-8 4L-12 12M-3 5L0 12M6 5L3 12M10 3L15 11;M-8 4L-5 12M-3 5L-7 12M6 5L10 12M10 3L7 12;M-8 4L-12 12M-3 5L0 12M6 5L3 12M10 3L15 11" dur="0.4s" repeatCount="indefinite"/></path></g><circle cx="15" cy="-8" r="1.2" fill="#222"/><circle cx="19.5" cy="-5.500" r="1.5" fill="#222"/></g></g></svg>');if(matchMedia("(prefers-reduced-motion:reduce)").matches)box.querySelector("svg").pauseAnimations();document.body.append(box);const back=document.createElement("button");back.className="btn";back.textContent="Back to our bucket list";back.style.cssText="position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:1";back.onclick=()=>{box.remove();document.body.style.overflow=""};box.append(back);box.querySelector("svg").setCurrentTime(0);setTimeout(()=>box.querySelector("h2").remove(),6000);document.body.style.overflow="hidden";
+const c=box.firstChild,g=c.getContext("2d"),R=Math.random;
+const W=c.width=innerWidth,H=c.height=innerHeight;
+const dot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const stars=Array.from({length:120},()=>[R()*W,R()*H*.7,R()*1.5+.3]);
+const lamps=Array.from({length:14},()=>({x:R()*W,y:R()*H,s:R()*.6+.5}));
+const daisies=Array.from({length:Math.round(W/4)},()=>{const d=R();return{x:R()*W,y:H*.76+d*H*.23,r:3+d*7}}).sort((a,b)=>a.y-b.y);
+let sparks=[],t=0;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function burst(){const x=W*(.15+R()*.7),y=H*(.18+R()*.3),h=R()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=1+R()*2.5;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,h})}}
+function frame(){
+const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#070b26");sky.addColorStop(1,"#3a2a63");g.fillStyle=sky;g.fillRect(0,0,W,H);
+stars.forEach(([x,y,r],i)=>dot(x,y,r,`rgba(255,255,255,${.5+.5*Math.sin(t/20+i)})`));
+g.shadowColor="#fff2b0";g.shadowBlur=40;dot(W*.8,H*.2,34,"#fdf3c4");g.shadowBlur=0;
+if(t%40===0)burst();
+sparks=sparks.filter(p=>p.life>0);
+sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;dot(p.x,p.y,2,`hsla(${p.h},95%,70%,${p.life})`)});
+lamps.forEach(l=>{l.y-=l.s*.6;if(l.y<-40)l.y=H*.8;const x=l.x+Math.sin(t/50+l.x)*8,w=18*l.s,h=26*l.s;g.shadowColor="#ff9a2e";g.shadowBlur=20;g.fillStyle="#ffb347";g.beginPath();g.moveTo(x-w*.7,l.y);g.lineTo(x+w*.7,l.y);g.lineTo(x+w/2,l.y+h);g.lineTo(x-w/2,l.y+h);g.fill();dot(x,l.y+h,3*l.s,"#fff3c0");g.shadowBlur=0});
+g.fillStyle="#1d3b2a";g.beginPath();g.moveTo(0,H*.76);g.quadraticCurveTo(W/2,H*.7,W,H*.76);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+daisies.forEach(d=>{g.strokeStyle="#4f7a45";g.beginPath();g.moveTo(d.x,d.y);g.lineTo(d.x,d.y+d.r*3);g.stroke();for(let i=0;i<8;i++){const a=i*.785;dot(d.x+Math.cos(a)*d.r,d.y+Math.sin(a)*d.r,d.r*.5,"#f4f1e8")}dot(d.x,d.y,d.r*.6,"#f2b90c")});
+for(let i=0;i<30;i++){g.shadowColor="#e8ff7a";g.shadowBlur=10;dot((i*97+Math.sin(t/60+i)*30+W)%W,H*(.55+(i*37%40)/100)+Math.cos(t/45+i*2)*18,2,`rgba(232,255,122,${.55+.45*Math.sin(t/15+i*3)})`)}g.shadowBlur=0;
+t++;if(!still&&box.isConnected)requestAnimationFrame(frame)}
+frame()}
+</script>
+</body>
+</html>
