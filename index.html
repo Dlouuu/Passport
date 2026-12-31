@@ -138,7 +138,7 @@ function fly(){const o=document.createElement("div");o.className="flight";docume
 const say=t=>{o.innerHTML="";const h=document.createElement("h2");h.textContent=t;o.append(h)};
 const land=t=>{say(t);setTimeout(()=>{say("Welcome to Chiang Mai International Airport 🏮 Yi Peng Lantern Festival");setTimeout(()=>{o.remove();night()},4000)},5000)};
 say("✈ Welcome aboard! Our destination is…");
-setTimeout(()=>{say("Do you have a guess?");[["Yes","Ooh! Let’s see if you’re right."],["No","That’s great! But I hope you will enjoy it."]].forEach(([label,reply])=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=()=>land(reply);o.append(b)})},3500)}
+setTimeout(()=>{say("Do you have a guess?");[["Yes","Ooh! Let’s see if you’re right."],["No","Good, because it's a surprise! I hope you'll love it."]].forEach(([label,reply])=>{const b=document.createElement("button");b.className="btn";b.textContent=label;b.onclick=()=>land(reply);o.append(b)})},3500)}
 const PLEAS=["Aaaw, you don't want to be with me? 🥺","Are you sure? Think about it again, please.","But I already saved you a whole year 😢","Okay… I think your finger slipped. Only YES is left ❤️"];
 let n=0;
 $("no").onclick=()=>{$("plea").textContent=PLEAS[n++];$("yes").style.fontSize=18+n*14+"px";if(n===PLEAS.length)$("no").remove()};
